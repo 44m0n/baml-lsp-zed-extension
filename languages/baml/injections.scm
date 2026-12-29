@@ -1,5 +1,5 @@
 ; Adapted for Zed from BoundaryML/baml-treesitter.
-; Grammar revision: 90dacc1f6b933ff82e381bda6d7ad3f0e1584505.
+; Grammar revision: 320b5f0474c3f2cbe7516486072c0526e6b90abb.
 
 ; Prompt bodies and template_string bodies are Jinja templates.
 ; The raw string content between `#"` and `"#` is a single

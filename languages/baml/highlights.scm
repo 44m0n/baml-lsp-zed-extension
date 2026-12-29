@@ -1,5 +1,5 @@
 ; BAML highlight queries adapted for Zed from BoundaryML/baml-treesitter.
-; Grammar revision: 90dacc1f6b933ff82e381bda6d7ad3f0e1584505.
+; Grammar revision: 320b5f0474c3f2cbe7516486072c0526e6b90abb.
 
 ; ---------------------------------------------------------------------------
 ; Catch-alls
@@ -7,6 +7,7 @@
 
 (identifier) @variable
 (property_identifier) @property
+(tuple_index) @property
 
 ; ---------------------------------------------------------------------------
 ; Comments
@@ -68,6 +69,7 @@
   "const"
   "watch"
   "as"
+  "upcast"
   "with"
   "dynamic"
 ] @keyword
@@ -260,18 +262,14 @@
 (config_value_path (identifier) @string.special)
 
 ; ---------------------------------------------------------------------------
-; Attributes: @description(...), @stream.done, @@dynamic
+; Attributes: @description(...), @stream.done, @dynamic
 ; ---------------------------------------------------------------------------
 
 (attribute
   "@" @attribute
   name: (attribute_name) @attribute)
 
-(block_attribute
-  "@@" @attribute
-  name: (attribute_name) @attribute)
-
-; note: `@@dynamic` reuses the keyword token, aliased to identifier in the tree
+; note: `@dynamic` reuses the keyword token, aliased to identifier in the tree
 (attribute_name (identifier) @attribute)
 
 ; ---------------------------------------------------------------------------
@@ -298,3 +296,6 @@
 (template_for_open "for" @keyword)
 (template_if_open "if" @keyword)
 (template_else_if "else" @keyword "if" @keyword)
+
+; `Extract@spec(...)`: a function's companion.
+(companion_expression companion: (property_identifier) @function)
